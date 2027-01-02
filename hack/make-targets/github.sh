@@ -8,7 +8,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib/init.sh"
 machine="${MACHINE:-$(hostname -s)}"
 email="$(git config --global --includes user.email)"
 name="$(git config --global --includes user.name)"
-ssh_key="$HOME/.ssh/id_ed25519"
+ssh_key="$HOME/.ssh/id_ecdsa"
 scopes="admin:public_key,write:gpg_key"
 
 github_accepts_ssh_key() {
@@ -49,7 +49,7 @@ fi
 
 if [[ ! -f "$ssh_key" ]]; then
   dotfiles::log::info "Creating an SSH key..."
-  ssh-keygen -t ed25519 -C "$email" -f "$ssh_key"
+  ssh-keygen -t ecdsa -b 384 -C "$email" -f "$ssh_key"
 fi
 
 # Keep the passphrase in the keychain so that unattended jobs can use the key.
@@ -73,7 +73,7 @@ if [[ -z "$signing_key" || -z "$(signing_key_id "$signing_key")" ]]; then
 
   if [[ -z "$signing_key" ]]; then
     dotfiles::log::info "Creating a GPG key, save its passphrase in the keychain when asked..."
-    gpg --quick-generate-key "$name <$email>" ed25519 sign never
+    gpg --quick-generate-key "$name <$email>" nistp384 sign 2y
     signing_key="$(signing_key_id "<$email>")"
   fi
 
