@@ -3,6 +3,5 @@
 .idea/
 Thumbs.db
 
-## SSH
-/ssh/id_ed25519
-/ssh/known_hosts
+# SSH, where ~/.ssh may still link to on older installs
+/ssh/
