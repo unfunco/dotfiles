@@ -44,6 +44,14 @@ set ttyfast
 set updatetime=300
 set wildmenu
 
+if has('persistent_undo')
+  if !has('nvim')
+    call mkdir(expand('~/.vim/undo'), 'p', 0700)
+    set undodir=~/.vim/undo//
+  endif
+  set undofile
+endif
+
 map <leader>x :e ~/t.md<cr>
 
 nnoremap <leader>w :w<cr>
