@@ -18,7 +18,9 @@ function _update_histfile() {
 
   if [[ "$HISTFILE" != "$hist_file" ]]; then
     mkdir -p "$hist_dir"
-    fc -W
+    if [[ -n "$HISTFILE" ]]; then
+      fc -AI
+    fi
     export HISTFILE="$hist_file"
     fc -R
   fi
