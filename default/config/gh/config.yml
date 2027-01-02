@@ -7,6 +7,7 @@ accessible_prompter: disabled
 color_labels: enabled
 
 aliases:
+  co: pr checkout
   pr: pr create --web
   rc: >-
     !f() {
@@ -27,7 +28,12 @@ aliases:
         --silent \
       && GH_REPO="$repo" gh api --method PUT "repos/{owner}/{repo}/actions/permissions/workflow" \
         -F can_approve_pull_request_reviews=true \
-        --silent;
+        --silent \
+      && gh api "repos/unfunco/meta/contents/rulesets/default.json" \
+        --header "Accept: application/vnd.github.raw" \
+        | GH_REPO="$repo" gh api --method POST "repos/{owner}/{repo}/rulesets" \
+          --input - \
+          --silent;
     }; f "$@"
   v: repo view --web
 

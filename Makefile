@@ -10,7 +10,7 @@ MAKEFLAGS += --silent
 .SUFFIXES:
 
 define INSTALL_INFO
-# Install dotfiles.
+# Install packages and link dotfiles.
 endef
 .PHONY: install
 ifeq ($(HELP),y)
@@ -19,4 +19,16 @@ install:
 else
 install:
 	hack/make-targets/install.sh
+endif
+
+define LINK_INFO
+# Link dotfiles into the home directory.
+endef
+.PHONY: link
+ifeq ($(HELP),y)
+link:
+	echo "$$LINK_INFO"
+else
+link:
+	hack/make-targets/link.sh
 endif

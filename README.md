@@ -6,42 +6,38 @@
 
 * [macOS] 11+
 
-Clone the repository and change into the `dotfiles` directory.
+### Installation
+
+Install [Homebrew] for package management.
 
 ```bash
-git clone git@github.com:unfunco/dotfiles.git
-cd dotfiles
-```
-
-Install [Homebrew] to for package management.
-
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
-echo >> "$HOME/.zprofile"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> "$HOME/.zprofile"
 eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 ```
 
-Install dependencies with Homebrew.
+Clone the repository and install everything.
 
 ```bash
-brew bundle install
+git clone https://github.com/unfunco/dotfiles.git
+cd dotfiles
+make install
 ```
 
-Dotfiles are managed with [rcm]. The following commands will symbolically link
-the files in the repository to your operating system home directory and will
-prefix filenames with a period so that they're hidden. This allows dotfiles to
-be edited in place and committed.
+This installs the packages in the `Brewfile`, then uses [rcm] to symbolically
+link the files in `default` to your home directory, prefixed with a period so
+that they're hidden. This allows dotfiles to be edited in place and committed.
+Use `make link` to update the links without installing packages.
+
+### Machines
+
+Files in `default/host-<hostname>` are only linked on the machine with that
+hostname, which is useful for things like Git signing keys. The hostname can be
+overridden with `MACHINE`.
 
 ```bash
-rcup -d default -v
-rcup -d . -S ssh ssh
-rcup -d . -S zsh zsh
-ln -sf "$PWD/ghostty/config" "${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/config"
+make install MACHINE=mona
 ```
-
-`rcup -d default -v` also installs `~/.config/nvim/init.vim`, which sources
-`~/.vimrc` so Vim and Neovim share the same base configuration.
 
 ## License
 
