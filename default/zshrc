@@ -32,7 +32,6 @@ for fn in "$HOME/.zsh/functions"/*.zsh; do
   source $fn
 done
 
-source <(kubectl completion zsh)
 source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 eval "$(rbenv init - zsh)"
