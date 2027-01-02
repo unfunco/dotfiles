@@ -10,7 +10,20 @@ if ! command -v brew >/dev/null; then
   exit 1
 fi
 
+# One package failing to install shouldn't prevent everything else from being
+# set up, later steps check for the tools that they need.
 dotfiles::log::info "Installing packages..."
-brew bundle install --file="$DOTFILES/Brewfile"
+packages_installed=true
+brew bundle install --file="$DOTFILES/Brewfile" || packages_installed=false
 
 "$DOTFILES/hack/make-targets/link.sh"
+"$DOTFILES/hack/make-targets/github.sh"
+"$DOTFILES/hack/make-targets/ai.sh"
+"$DOTFILES/hack/make-targets/history.sh"
+
+if [[ "$packages_installed" == false ]]; then
+  dotfiles::log::error "Some packages failed to install, see the output above."
+  exit 1
+fi
+
+dotfiles::log::info "Done, open a new terminal to start using everything."
