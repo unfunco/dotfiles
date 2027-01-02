@@ -50,5 +50,6 @@ brew "unfunco/tap/please", trusted: true
 brew "watch"
 brew "webp"
 brew "yamllint"
+brew "zoxide"
 brew "zsh-syntax-highlighting"
 brew "zstd"
