@@ -13,8 +13,9 @@ export HISTSIZE=100000
 export SAVEHIST="$HISTSIZE"
 
 function _update_histfile() {
-  local hist_dir="$HOME/.history/zsh/$(date +%Y/%m)"
-  local hist_file="$hist_dir/$(date +%d)_${HOST%%.*}.txt"
+  local today=${(%):-%D{%Y/%m/%d}}
+  local hist_dir="$HOME/.history/zsh/${today:h}"
+  local hist_file="$hist_dir/${today:t}_${HOST%%.*}.txt"
 
   if [[ "$HISTFILE" != "$hist_file" ]]; then
     mkdir -p "$hist_dir"
