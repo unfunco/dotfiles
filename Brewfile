@@ -38,6 +38,8 @@ brew "terraform-docs"
 brew "tfenv"
 brew "tfsec"
 brew "tmux"
+brew "unfunco/tap/envpipe", trusted: true
+brew "unfunco/tap/please", trusted: true
 brew "watch"
 brew "webp"
 brew "yamllint"
