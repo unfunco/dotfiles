@@ -1,5 +1,67 @@
 # Changelog
 
+## [0.2.0](https://github.com/unfunco/dotfiles/compare/v0.1.0...v0.2.0) (2027-01-02)
+
+
+### 🎉 New features
+
+* Add envpipe and please to the Brewfile ([#22](https://github.com/unfunco/dotfiles/issues/22)) ([6871f05](https://github.com/unfunco/dotfiles/commit/6871f05fa647e15f2d2aad230fad8af66f9b915f))
+* Add the shell history backup script ([#25](https://github.com/unfunco/dotfiles/issues/25)) ([af19ccd](https://github.com/unfunco/dotfiles/commit/af19ccd2569046c034236ccf3008397e136cac0a))
+* Carry over settings from the old dotfiles copy ([#24](https://github.com/unfunco/dotfiles/issues/24)) ([07aec18](https://github.com/unfunco/dotfiles/commit/07aec1865bc628eae4c4e274972968640ffca9c6))
+* Configure repository creation defaults ([#7](https://github.com/unfunco/dotfiles/issues/7)) ([fbe2471](https://github.com/unfunco/dotfiles/commit/fbe2471b18ebad8d01ba87a1193690861fe9e30f))
+* Edit the Zsh command line in Neovim with Ctrl-X Ctrl-E ([#40](https://github.com/unfunco/dotfiles/issues/40)) ([74e4f12](https://github.com/unfunco/dotfiles/commit/74e4f127120350b6ae583ac3922e87a87eaec3d8))
+* Enable Ghostty SSH integration ([#12](https://github.com/unfunco/dotfiles/issues/12)) ([3e46320](https://github.com/unfunco/dotfiles/commit/3e4632021a29b77e3fca9161ceb954d3514f9427))
+* Install and link everything with make install ([#23](https://github.com/unfunco/dotfiles/issues/23)) ([09003e8](https://github.com/unfunco/dotfiles/commit/09003e87ab1a3f0ec8a990466f864ae36c19a781))
+* Jump to familiar directories with Zoxide ([#36](https://github.com/unfunco/dotfiles/issues/36)) ([b09916e](https://github.com/unfunco/dotfiles/commit/b09916e2aa39d786b88ec654a75ea688d4e6d865))
+* Keep undo history between Vim and Neovim sessions ([#42](https://github.com/unfunco/dotfiles/issues/42)) ([499edc6](https://github.com/unfunco/dotfiles/commit/499edc6c299c3a763831a04b8f261eac28b7ae14))
+* Keep Vim searches centred and visual selections reusable ([#44](https://github.com/unfunco/dotfiles/issues/44)) ([f3f3536](https://github.com/unfunco/dotfiles/commit/f3f35360532f29e8f117b7431203a2b3df257d6a))
+* Navigate ripgrep results with Vim's quickfix list ([#43](https://github.com/unfunco/dotfiles/issues/43)) ([a93c2af](https://github.com/unfunco/dotfiles/commit/a93c2af143e66cda21688fe71af2d704e4ed1ec5))
+* Search archived Zsh commands with Ctrl-X Ctrl-R ([#39](https://github.com/unfunco/dotfiles/issues/39)) ([ee0aa80](https://github.com/unfunco/dotfiles/commit/ee0aa804b06dae0cc1c54de74d005cfc043b809c))
+* Set up a new Mac with one command ([#26](https://github.com/unfunco/dotfiles/issues/26)) ([7666fdf](https://github.com/unfunco/dotfiles/commit/7666fdfcf1973259684cd8019ea9c6b5155a0b78))
+* Share Vim configuration with Neovim ([#11](https://github.com/unfunco/dotfiles/issues/11)) ([fac5157](https://github.com/unfunco/dotfiles/commit/fac5157d7e9cc846602914cead5adb55ec669c76))
+* Suggest commands from Zsh history as you type ([#37](https://github.com/unfunco/dotfiles/issues/37)) ([a8e614a](https://github.com/unfunco/dotfiles/commit/a8e614a391edb3c9e73845536301cd26f713f512))
+* Use fzf in Zsh, Vim and Neovim ([#41](https://github.com/unfunco/dotfiles/issues/41)) ([80d948d](https://github.com/unfunco/dotfiles/commit/80d948d880f5ce814ea0016111051a631cda538d))
+* Use P-384 for GitHub SSH and Git signing on Plankton ([#27](https://github.com/unfunco/dotfiles/issues/27)) ([a242b8a](https://github.com/unfunco/dotfiles/commit/a242b8a0d436dbfc7b8882c7a10516b17ab5cba6))
+
+
+### 🐛 Bug fixes
+
+* Export each .env assignment separately ([#31](https://github.com/unfunco/dotfiles/issues/31)) ([63530ec](https://github.com/unfunco/dotfiles/commit/63530eca9b06b54bc4457b19bb4f37e3d5eebd6b))
+* Keep other terminals' history when the day changes ([#29](https://github.com/unfunco/dotfiles/issues/29)) ([1a413af](https://github.com/unfunco/dotfiles/commit/1a413af2b4f68433ed96ba3bf73002959e82cf06))
+* Pass arguments to the gh rc alias ([ea92e0b](https://github.com/unfunco/dotfiles/commit/ea92e0b1d19161c32000083e8aa004af67703f9b))
+* Restore keyword lookup with K in Vim and Neovim ([#32](https://github.com/unfunco/dotfiles/issues/32)) ([0fd173d](https://github.com/unfunco/dotfiles/commit/0fd173dac6992ac97266ffb0386b1984a95a924c))
+
+
+### ⚡ Performance improvements
+
+* Format the history date once per prompt in Zsh ([#30](https://github.com/unfunco/dotfiles/issues/30)) ([fb122df](https://github.com/unfunco/dotfiles/commit/fb122dfcd610830c361381d05efe0042d6dfd934))
+* Reuse the Homebrew prefix for syntax highlighting ([#34](https://github.com/unfunco/dotfiles/issues/34)) ([33b7166](https://github.com/unfunco/dotfiles/commit/33b7166fd542bc72dfd246c00a3edcf166d13518))
+* Use Homebrew's kubectl completions in Zsh ([#33](https://github.com/unfunco/dotfiles/issues/33)) ([46fcfcf](https://github.com/unfunco/dotfiles/commit/46fcfcf336d62dae83d1b855303728c1f10c2e5c))
+
+
+### 📚 Documentation
+
+* Replace the manual setup steps with one command ([#28](https://github.com/unfunco/dotfiles/issues/28)) ([8fa1c96](https://github.com/unfunco/dotfiles/commit/8fa1c96301a3cea33cf8028302136431d0131c20))
+
+
+### ⚙️ Continuous integration
+
+* Add PR labelling and Dependabot ([#14](https://github.com/unfunco/dotfiles/issues/14)) ([27e11be](https://github.com/unfunco/dotfiles/commit/27e11befefac13472adab6ac318ca6a3d1d5aabf))
+* Label PRs on pull_request instead of pull_request_target ([#18](https://github.com/unfunco/dotfiles/issues/18)) ([2df157f](https://github.com/unfunco/dotfiles/commit/2df157f849bb490e179fadd026bfbeb975498694))
+* Standardise Dependabot configuration ([#21](https://github.com/unfunco/dotfiles/issues/21)) ([50409e3](https://github.com/unfunco/dotfiles/commit/50409e333384bd6b9708402ed7b7ba6e26ecc6f5))
+
+
+### 🧹 Miscellaneous
+
+* Add options to gh/config.yaml ([ea28764](https://github.com/unfunco/dotfiles/commit/ea2876428f10d4430ec95595872bec97e683bbc5))
+* Adopt Meta v0.4.1 workflows ([#16](https://github.com/unfunco/dotfiles/issues/16)) ([685ea0f](https://github.com/unfunco/dotfiles/commit/685ea0f3421c81f07866b63f430bdd1dd28576b1))
+* Bump actions/checkout from 6.0.2 to 7.0.1 ([#15](https://github.com/unfunco/dotfiles/issues/15)) ([4b89631](https://github.com/unfunco/dotfiles/commit/4b89631b75e4ba9a73bd45033cb48eae139447f4))
+* Lock GitHub Actions workflow dependencies ([#13](https://github.com/unfunco/dotfiles/issues/13)) ([2ac99f4](https://github.com/unfunco/dotfiles/commit/2ac99f414358715ec6f3ca911fe8d48e2695ecee))
+* Standardise changelog emoji sections ([#17](https://github.com/unfunco/dotfiles/issues/17)) ([bdf0936](https://github.com/unfunco/dotfiles/commit/bdf093649b82145c08a4eb716772f917741e261e))
+* Update meta workflow to v0.3.0 ([#10](https://github.com/unfunco/dotfiles/issues/10)) ([aa7c555](https://github.com/unfunco/dotfiles/commit/aa7c555d960083e16ae5574698e3733187aca058))
+* Upgrade unfunco/meta workflows to v0.4.2 ([#20](https://github.com/unfunco/dotfiles/issues/20)) ([c685601](https://github.com/unfunco/dotfiles/commit/c68560158ae0eb4802b56c3ade710629b0676d61))
+* Use reusable release workflow ([#9](https://github.com/unfunco/dotfiles/issues/9)) ([3f73428](https://github.com/unfunco/dotfiles/commit/3f734284ee1ba5a004caa6c18aaaa30d9f73356f))
+
 ## 0.1.0 (2026-09-13)
 
 
