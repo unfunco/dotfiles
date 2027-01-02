@@ -10,7 +10,7 @@ MAKEFLAGS += --silent
 .SUFFIXES:
 
 define INSTALL_INFO
-# Install packages and link dotfiles.
+# Set up everything, packages, dotfiles, GitHub, AI skills and history.
 endef
 .PHONY: install
 ifeq ($(HELP),y)
@@ -31,4 +31,40 @@ link:
 else
 link:
 	hack/make-targets/link.sh
+endif
+
+define GITHUB_INFO
+# Sign in to GitHub and set up SSH and signing keys.
+endef
+.PHONY: github
+ifeq ($(HELP),y)
+github:
+	echo "$$GITHUB_INFO"
+else
+github:
+	hack/make-targets/github.sh
+endif
+
+define AI_INFO
+# Clone unfunco/ai to ~/Code/ai and install the skills.
+endef
+.PHONY: ai
+ifeq ($(HELP),y)
+ai:
+	echo "$$AI_INFO"
+else
+ai:
+	hack/make-targets/ai.sh
+endif
+
+define HISTORY_INFO
+# Clone unfunco/history to ~/.history and sync it daily.
+endef
+.PHONY: history
+ifeq ($(HELP),y)
+history:
+	echo "$$HISTORY_INFO"
+else
+history:
+	hack/make-targets/history.sh
 endif

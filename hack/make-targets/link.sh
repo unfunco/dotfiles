@@ -27,6 +27,10 @@ if [[ ! -d "$HOME/.ssh" ]]; then
   mkdir -m 700 "$HOME/.ssh"
 fi
 
+if [[ ! -d "$HOME/.gnupg" ]]; then
+  mkdir -m 700 "$HOME/.gnupg"
+fi
+
 # Ignore any ~/.rcrc so that the result depends only on this repository. The zsh
 # directory is linked as a whole so that new files are picked up automatically.
 RCRC=/dev/null rcup -v -B "$machine" -d "$DOTFILES/default" -S zsh
