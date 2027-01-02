@@ -32,6 +32,7 @@ for fn in "$HOME/.zsh/functions"/*.zsh; do
   source $fn
 done
 
+source "${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 source "${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
 eval "$(rbenv init - zsh)"
