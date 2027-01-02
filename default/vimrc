@@ -9,6 +9,11 @@ filetype plugin on
 nnoremap <space> <nop>
 let mapleader = " "
 
+if isdirectory('/opt/homebrew/opt/fzf')
+  set runtimepath+=/opt/homebrew/opt/fzf
+  nnoremap <leader>f :FZF<cr>
+endif
+
 set autoindent
 set autoread
 set autowrite
